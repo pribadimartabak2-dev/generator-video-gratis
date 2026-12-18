@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Generator Video AI Gratisan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2e9; --card:#ffffff; --card2:#f7f9f3; --ink:#152219; --muted:#52665a;
+    --line:#152219; --soft:#d8e0d2; --accent:#0e7a4c; --lime:#c9f16f; --coral:#e6532f;
+    --amber:#b97a08; --amber-bg:#fdf3dc; --red-bg:#fdeae4; --green-bg:#e4f3e6;
+    --chip:#ffffff; --shadow:5px 5px 0 var(--line);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1410; --card:#16211a; --card2:#1b2920; --ink:#edf4ec; --muted:#a7bca9;
+      --line:#3d5546; --soft:#2a3d31; --accent:#7fd6a4; --lime:#c9f16f; --coral:#ff8a6b;
+      --amber:#f0c56b; --amber-bg:#332a14; --red-bg:#38201a; --green-bg:#173325;
+      --chip:#16211a; --shadow:5px 5px 0 rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--accent);font-weight:700}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+  /* ---------- hero verdict ---------- */
+  .dateline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:14px}
+  .dateline .tag{border:1.5px solid var(--line);border-radius:999px;padding:3px 11px;font-weight:700;color:var(--ink);background:var(--card)}
+  h1{font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.22;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;max-width:18ch}
+  h1 .hl{background:var(--lime);color:#152219;padding:0 .18em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .lede{font-size:clamp(1rem,2.6vw,1.18rem);max-width:68ch;margin:0 0 22px}
+  .lede strong{font-weight:800}
+
+  .verdict{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:30px}
+  @media(min-width:820px){.verdict{grid-template-columns:1.5fr 1fr}}
+  .panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .panel h2{margin:0 0 4px;font-size:1.05rem;font-weight:800}
+  .panel .sub{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;margin:10px 0;font-size:.86rem}
+  .bar-row .who{font-weight:700;line-height:1.25}
+  .bar-row .who small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+  .track{height:20px;border:1.5px solid var(--line);border-radius:6px;background:var(--card2);overflow:hidden}
+  .fill{height:100%;background:var(--accent)}
+  .fill.bench{background:var(--coral)}
+  .fill.hatch{background:repeating-linear-gradient(45deg,var(--amber) 0 6px,transparent 6px 12px)}
+  .bar-row .val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:.84rem}
+  .chart-note{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+  .takeaways{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .takeaways li{display:flex;gap:11px;font-size:.95rem}
+  .takeaways .n{flex:0 0 28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--lime);color:#152219;font-weight:800;display:grid;place-items:center;font-size:.85rem;margin-top:1px}
+  .warnbox{background:var(--amber-bg);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:34px;font-size:.95rem}
+  .warnbox strong{font-weight:800}
+
+  /* ---------- sections ---------- */
+  section{margin-top:40px}
+  h2.sec{font-size:clamp(1.35rem,4vw,1.9rem);font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+  .sec-sub{color:var(--muted);max-width:72ch;margin:0 0 18px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none;font-size:.84rem}
+  .legend li{border:1.5px solid var(--soft);background:var(--card);border-radius:999px;padding:5px 12px}
+  .legend b{font-family:"IBM Plex Mono",monospace}
+
+  /* shortlist */
+  .short{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:700px){.short{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.short{grid-template-columns:1fr 1fr 1fr}}
+  .short article{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px}
+  .short h3{margin:0 0 2px;font-size:1.02rem;font-weight:800}
+  .short .big{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.92rem;margin:0 0 8px}
+  .short p{margin:0;font-size:.9rem;color:var(--muted)}
+  .short p b{color:var(--ink)}
+
+  /* ---------- filters ---------- */
+  .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;margin-top:8px}
+  .search{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+    font:inherit;font-size:1rem;padding:10px 14px;margin-bottom:10px}
+  .search::placeholder{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:40px;border:2px solid var(--line);border-radius:999px;background:var(--chip);color:var(--ink);
+    font:inherit;font-weight:700;font-size:.88rem;padding:7px 15px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:var(--lime);color:#152219;border-color:var(--lime)}}
+  .count{font-size:.86rem;color:var(--muted);margin:10px 2px 0}
+
+  /* ---------- ranked cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .card-top{display:flex;gap:12px;align-items:flex-start}
+  .rank{flex:0 0 40px;height:40px;border:2px solid var(--line);border-radius:12px;background:var(--lime);color:#152219;
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;display:grid;place-items:center}
+  .card h3{margin:0;font-size:1.08rem;font-weight:800;line-height:1.25}
+  .card .kind{color:var(--muted);font-size:.84rem;margin:1px 0 0}
+  .cat{margin-left:auto;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.8rem;
+    border:1.5px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--card2)}
+  .seconds{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.02rem;color:var(--accent);margin:0}
+  .seconds.unknown{color:var(--amber)}
+  .free{margin:0;font-size:.94rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0}
+  .facts div{background:var(--card2);border:1.5px solid var(--soft);border-radius:10px;padding:8px 10px}
+  .facts dt{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .facts dd{margin:0;font-size:.85rem;font-weight:600;line-height:1.35}
+  .dd-bad{color:var(--coral)} .dd-good{color:var(--accent)} .dd-mid{color:var(--amber)}
+  .note{margin:0;font-size:.89rem;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .src{margin-top:auto;padding-top:4px;font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+  .src a{display:inline-flex;align-items:center;min-height:36px}
+  .src .how{color:var(--muted);font-size:.8rem}
+  .empty{display:none;background:var(--card);border:2px dashed var(--soft);border-radius:16px;padding:28px;text-align:center;color:var(--muted);margin-top:14px}
+  .empty.show{display:block}
+
+  /* ---------- plain lists ---------- */
+  .cols{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.cols{grid-template-columns:1fr 1fr}}
+  .box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+  .box h3{margin:0 0 10px;font-size:1.02rem;font-weight:800}
+  .box ul{margin:0;padding-left:1.15em;display:grid;gap:7px;font-size:.93rem}
+  .box p{font-size:.93rem;margin:0 0 10px}
+  .box p:last-child{margin-bottom:0}
+  .pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;border:1.5px solid var(--line);
+    border-radius:999px;padding:1px 9px;background:var(--red-bg);vertical-align:1px}
+  .pill.ok{background:var(--green-bg)}
+  .known{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .known li{border:1.5px solid var(--soft);background:var(--card);border-radius:10px;padding:8px 13px;font-size:.9rem}
+  .known b{font-weight:800}
+  footer{margin-top:44px;border-top:2px solid var(--soft);padding-top:18px;font-size:.86rem;color:var(--muted)}
+  footer h2{font-size:1rem;color:var(--ink);margin:0 0 8px}
+  .src-list{columns:1;gap:28px;margin:0;padding-left:1.15em}
+  @media(min-width:760px){.src-list{columns:2}}
+  .src-list li{margin-bottom:6px;break-inside:avoid;word-break:break-word}
+  .src-list a{display:inline-flex;align-items:center;min-height:32px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <p class="dateline">
+    <span class="tag">Riset 18 Desember 2026</span>
+    <span>Sumber resmi tiap platform · untuk TikTok 9:16 + affiliate dari Indonesia</span>
+  </p>
+
+  <h1>Gratisan generator video AI: <span class="hl">mentok jauh di bawah Muse</span></h1>
+  <p class="lede">Sudah disisir semua platform, besar sampai kecil, dari halaman pricing dan help center resminya. Hasilnya jujur saja: <strong>tidak ada temuan baru yang mendekati benchmark Muse ±500 detik/hari</strong>. Gratisan harian generator sejati yang terverifikasi resmi hanya sekitar <strong>5–30 detik/hari</strong> — dan hampir semuanya ber-watermark, resolusi 480–720p, serta non-komersial. Itu masalah nyata buat affiliate.</p>
+
+  <div class="verdict">
+    <div class="panel">
+      <h2>Detik gratis per hari, yang terhitung resmi</h2>
+      <p class="sub">Skala sama untuk semua bar. Yang arsir = indikasi, bukan angka resmi web.</p>
+      <div class="bar-row">
+        <span class="who">Muse<small>benchmark ±US$10</small></span>
+        <span class="track"><span class="fill bench" style="display:block;width:100%"></span></span>
+        <span class="val">±500 dtk</span>
+      </div>
+      <div class="bar-row">
+        <span class="who">A2E<small>avatar lipsync</small></span>
+        <span class="track"><span class="fill" style="display:block;width:6%"></span></span>
+        <span class="val">30 dtk</span>
+      </div>
+      <div class="bar-row">
+        <span class="who">Magic Hour<small>tanpa signup</small></span>
+        <span class="track"><span class="fill" style="display:block;width:1.8%"></span></span>
+        <span class="val">9 dtk</span>
+      </div>
+      <div class="bar-row">
+        <span class="who">A2E<small>image-to-video</small></span>
+        <span class="track"><span class="fill" style="display:block;width:1%"></span></span>
+        <span class="val">5 dtk</span>
+      </div>
+      <div class="bar-row">
+        <span class="who">PixVerse<small>indikasi rate API</small></span>
+        <span class="track"><span class="fill hatch" style="display:block;width:.8%"></span></span>
+        <span class="val">±4 dtk?</span>
+      </div>
+      <p class="chart-note">PixVerse, Leonardo, Viggle, Adobe Firefly, Wan, Kling, LTX, fal H3 Max, dan YouTube Shorts tidak mempublikasikan biaya per detik dan/atau kuotanya secara resmi — detik gratis pastinya <b>tidak terverifikasi</b>, jadi tidak digambar sebagai angka pasti.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Tiga hal yang perlu dipegang</h2>
+      <p class="sub">Sebelum buru-buru daftar ke mana-mana.</p>
+      <ol class="takeaways">
+        <li><span class="n">1</span><span>Detik terbanyak justru dari <b>avatar/presenter bulanan</b> — Colossyan ±1.230 dtk/bln, Synthesia 600 dtk/bln, HeyGen maks 180 dtk/bln. Tapi ber-watermark dan/atau cuma share-link, formatnya talking-head, bukan B-roll produk sinematik.</span></li>
+        <li><span class="n">2</span><span>Satu-satunya jalur berpotensi besar tanpa watermark adalah <b>open weights / Hugging Face ZeroGPU</b> (5 GPU-menit/hari akun gratis) — teknis, antre, detiknya tergantung model dan Space.</span></li>
+        <li><span class="n">3</span><span>Ketersediaan Indonesia <b>hampir tidak pernah dinyatakan eksplisit</b> di halaman resmi yang dibaca. Jangan anggap pasti bisa dipakai sebelum cek sendiri saat daftar.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="warnbox">
+    <strong>Soal affiliate, hati-hati:</strong> mayoritas tier gratis di daftar ini ber-watermark dan/atau non-komersial atau hak komersialnya tidak terverifikasi. Pakai buat latihan dan video tambahan boleh; buat jualan, cek dulu lisensi tier gratisnya di platform masing-masing sebelum posting.
+  </div>
+
+  <section aria-labelledby="coba">
+    <h2 class="sec" id="coba">Yang paling layak dicoba duluan</h2>
+    <p class="sec-sub">Bukan yang detiknya terbanyak, tapi yang formatnya paling nyambung ke TikTok affiliate. Semuanya tetap kecil dibanding 500 detik/hari.</p>
+    <div class="short">
+      <article>
+        <h3>Creatify</h3>
+        <p class="big">±60 dtk/bln · watermark</p>
+        <p>10 kredit/bln, 5 kredit per 30 detik video ad, 300 aktor AI, tanpa kartu. <b>Formatnya paling relevan buat affiliate</b>, volumenya saja yang kecil.</p>
+      </article>
+      <article>
+        <h3>A2E</h3>
+        <p class="big">30 dtk/hari avatar · 5 dtk/hari i2v</p>
+        <p>30 kredit/hari lewat check-in manual + 100 saat daftar, 720p ber-watermark, tanpa kartu. Avatar lipsync 1 kredit/detik; image-to-video 6 kredit/detik.</p>
+      </article>
+      <article>
+        <h3>Magic Hour</h3>
+        <p class="big">9 dtk/hari · tanpa signup</p>
+        <p>3 generasi/hari tanpa akun, klip 3 detik 480p ber-watermark, model LTX-2.5 dengan audio. Lisensinya <b>personal saja</b>, bukan komersial.</p>
+      </article>
+      <article>
+        <h3>PixVerse</h3>
+        <p class="big">30 kredit/hari · detik belum pasti</p>
+        <p>60 kredit daftar + 30/hari (hangus akhir hari UTC), maks 540p ber-watermark, 9:16 didukung modelnya. Biaya kredit web per detik tidak dipublikasikan resmi.</p>
+      </article>
+      <article>
+        <h3>Leonardo</h3>
+        <p class="big">150 token/hari · komersial boleh</p>
+        <p>Keunggulan langka: hasil Free berlisensi komersial royalty-free. Tapi biaya token per video tidak dipublikasikan, jadi <b>detik/harinya tidak terverifikasi</b> dan kreasi bersifat publik.</p>
+      </article>
+      <article>
+        <h3>Hugging Face ZeroGPU</h3>
+        <p class="big">5 GPU-menit/hari · tanpa watermark bawaan</p>
+        <p>Jalur open weights lewat Spaces. Detik video tergantung Space/model, antrean, dan batas run; lisensi mengikuti model. Teknis, bukan produk affiliate siap pakai.</p>
+      </article>
+    </div>
+    <p class="sec-sub" style="margin-top:14px">TikTok Symphony memang gratis, tapi kreditnya tergantung ad spend dan refresh mingguan; akses Dreamina Seedance butuh spend ≥US$5.000 dalam 30 hari. Buat affiliate tanpa ad spend besar, jangan hitung Seedance-nya.</p>
+  </section>
+
+  <section aria-labelledby="peringkat">
+    <h2 class="sec" id="peringkat">Peringkat lengkap: 24 platform</h2>
+    <p class="sec-sub">Urutan peringkat riset dengan watermark diperhitungkan — tapi basisnya beda-beda (per hari, per bulan, sekali daftar, trial), jadi <b>tidak bisa dibandingkan detik-ke-detik secara langsung</b>; baca satuan di tiap kartu. Avatar bulanan unggul detik tapi bukan generator sinematik, dan trial sekali pakai seperti D-ID sengaja di bawah karena tidak berulang. “Tidak terverifikasi” artinya halaman resmi yang dibaca tidak menyatakannya — bukan berarti tidak ada.</p>
+    <ul class="legend">
+      <li><b>A</b> gratis harian berulang</li>
+      <li><b>B</b> gratis mingguan/bulanan berulang</li>
+      <li><b>C</b> kredit sekali saat daftar</li>
+      <li><b>D</b> trial berbatas waktu</li>
+      <li><b>E</b> promo sementara</li>
+    </ul>
+
+    <div class="filters">
+      <label class="mono" for="q" style="display:block;font-size:.8rem;font-weight:600;margin-bottom:6px">CARI PLATFORM</label>
+      <input class="search" id="q" type="search" placeholder="mis. PixVerse, avatar, watermark…" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter kategori">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+        <button class="chip" type="button" data-filter="A" aria-pressed="false">A · Harian</button>
+        <button class="chip" type="button" data-filter="B" aria-pressed="false">B · Bulanan</button>
+        <button class="chip" type="button" data-filter="C" aria-pressed="false">C · Sekali daftar</button>
+        <button class="chip" type="button" data-filter="DE" aria-pressed="false">D/E · Trial &amp; promo</button>
+        <button class="chip" type="button" data-filter="avatar" aria-pressed="false">Avatar / presenter</button>
+        <button class="chip" type="button" data-filter="nocard" aria-pressed="false">Tanpa kartu (terkonfirmasi)</button>
+        <button class="chip" type="button" data-filter="counted" aria-pressed="false">Detiknya terhitung</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">Tidak ada platform yang cocok dengan filter itu. Coba longgarkan filternya.</div>
+  </section>
+
+  <section aria-labelledby="belum">
+    <h2 class="sec" id="belum">Belum bukti resmi — jangan jadikan dasar keputusan</h2>
+    <p class="sec-sub">Angka-angka ini beredar dari indeks pihak ketiga dan belum terverifikasi ke pricing resmi masing-masing. Cek pricing resminya sendiri saat daftar kalau mau coba.</p>
+    <div class="cols">
+      <div class="box">
+        <h3>Kredit sekali / avatar lain <span class="pill">pihak ketiga</span></h3>
+        <ul>
+          <li><b>OpenArt</b> — 40 kredit sekali, kemungkinan tidak cukup untuk satu video.</li>
+          <li><b>Akool</b> — 20 kredit.</li>
+          <li><b>Elai</b> — ±1 menit.</li>
+          <li><b>KreadoAI</b> — ±3 menit / 180 K-coins, angkanya konflik.</li>
+          <li><b>Haiper</b> — 300 kredit, data lama dan konflik.</li>
+          <li><b>Vidnoz</b> — 30 kredit/hari, belum terverifikasi resmi penuh.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Kuota resmi tidak ditemukan</h3>
+        <ul>
+          <li><b>Meta AI / Vibes</b> dan <b>Qwen Chat</b> — kuota video gratis resmi tidak ditemukan; angka yang beredar dari pihak ketiga saling konflik. Tidak diperingkatkan.</li>
+          <li><b>ImagineArt</b> — konflik internal: help center resmi (update 10 Des 2026) bilang Free 1 kredit/hari dan <b>tanpa video generation</b>, bertentangan dengan halaman marketingnya sendiri. Versi help yang dipakai. <a href="https://docs.imagine.art/account/subscription-plans" target="_blank" rel="noopener">docs.imagine.art</a></li>
+          <li><b>D-ID</b> — help lama menyebut “unlimited use”, konflik dengan pricing; angka pricing yang dipakai di peringkat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="editor">
+    <h2 class="sec" id="editor">Editor &amp; template, bukan generator sejati</h2>
+    <p class="sec-sub">Fliki, VEED, Kapwing, FlexClip, Canva, Animaker, Steve.AI, dan InVideo: gratisannya berupa kredit editor/template kecil, export ber-watermark, atau AI video yang tidak termasuk Free — Canva Veo misalnya hanya berbayar. Detail angkanya dari indeks pihak ketiga dan sebagian konflik (InVideo, Steve.AI), jadi tidak diperingkatkan sebagai generator. CapCut masuk kelompok yang sudah diketahui komunitas.</p>
+  </section>
+
+  <section aria-labelledby="tidakada">
+    <h2 class="sec" id="tidakada">Sudah dicek, tidak ada gratis video terverifikasi</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>Tidak ada free video</h3>
+        <ul>
+          <li><b>Luma</b> — tidak ada free plan di pricing baru.</li>
+          <li><b>Krea</b> — 100 unit/hari, tapi video tidak termasuk Free.</li>
+          <li><b>Freepik / Magnific</b> — image harian, video tidak.</li>
+          <li><b>Hedra</b> — tidak ada gratis video terverifikasi.</li>
+          <li><b>Grok Imagine</b> — video mulai berbayar.</li>
+          <li><b>Gemini app / Veo</b> — butuh plan berbayar; jalur gratisnya Google Flow yang sudah diketahui.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Lainnya</h3>
+        <ul>
+          <li><b>Sora / OpenAI</b> — web/app dihentikan 26 Apr 2026, API 24 Sep 2026.</li>
+          <li><b>Segmind, ModelsLab, Replicate</b> — tanpa jumlah kredit gratis resmi.</li>
+          <li><b>Topaz</b> — enhancer, bukan generator.</li>
+          <li><b>fal.ai promo Seedance harian</b> — bukan gratis: hanya subscriber ≥US$50/bln. Yang gratis di fal adalah 3 video H3 Max/hari selama 7 hari pertama signup.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="diketahui">
+    <h2 class="sec" id="diketahui">Sudah diketahui komunitas — bukan temuan baru</h2>
+    <p class="sec-sub">Disebut sekilas saja, tidak dibahas ulang. Angka di sini sesuai yang sudah dikenal, bukan hasil verifikasi baru riset ini.</p>
+    <ul class="known">
+      <li><b>Google Flow</b> · 50 kredit/hari</li>
+      <li><b>Dreamina / CapCut</b> · 225 kredit/hari Indonesia</li>
+      <li><b>Vidu</b></li>
+      <li><b>Pika</b> · Free tanpa kredit bulanan menurut pricing yang dikutip</li>
+      <li><b>Bing Video Creator</b></li>
+      <li><b>Google Vids</b> · promo</li>
+      <li><b>Meta Dream Render</b></li>
+      <li><b>Muse</b> · benchmark ±500 dtk/hari</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="tandatanya">
+    <h2 class="sec" id="tandatanya">Yang masih tanda tanya</h2>
+    <div class="box">
+      <ul>
+        <li>Detik gratis pasti untuk PixVerse (web), Leonardo, Viggle, Adobe Firefly, Wan, Kling, LTX, fal H3 Max, dan YouTube Shorts: biaya per detik dan/atau kuota tidak dipublikasikan resmi.</li>
+        <li>Ketersediaan Indonesia, hak komersial tier Free, resolusi Free, dan audio native untuk sebagian besar platform tidak dinyatakan di halaman resmi yang dibaca.</li>
+        <li>Angka pihak ketiga untuk Pollo, OpenArt, Akool, Elai, KreadoAI, Haiper, Vidnoz, dan editor/template belum diverifikasi ke pricing resmi masing-masing.</li>
+        <li>Meta AI/Vibes dan Qwen Chat: tidak ditemukan kuota resmi; klaim yang beredar konflik.</li>
+        <li>Konflik internal ImagineArt dan D-ID dicatat apa adanya; versi help/pricing yang lebih spesifik yang dipakai.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Sumber resmi, dibaca 18 Desember 2026</h2>
+    <p>PixVerse terverifikasi langsung (<i>verified live</i>). Sisanya dari indeks crawl segar halaman resmi, kecuali yang ditandai pihak ketiga di teks. Harga dan kuota gratisan bisa berubah sewaktu-waktu — cek lagi di sumbernya sebelum mengandalkan angka di halaman ini.</p>
+    <ul class="src-list">
+      <li><a href="https://pixverse.ai/en" target="_blank" rel="noopener">pixverse.ai/en</a> — verified live</li>
+      <li><a href="https://magichour.ai/faq" target="_blank" rel="noopener">magichour.ai/faq</a></li>
+      <li><a href="https://a2e.ai/pricing/" target="_blank" rel="noopener">a2e.ai/pricing</a></li>
+      <li><a href="https://leonardo.ai/pricing" target="_blank" rel="noopener">leonardo.ai/pricing</a></li>
+      <li><a href="https://viggle.ai/pricing" target="_blank" rel="noopener">viggle.ai/pricing</a></li>
+      <li><a href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener">adobe.com/products/firefly</a></li>
+      <li><a href="https://support.google.com/youtube/thread/400398403?hl=en&amp;msgid=411465823" target="_blank" rel="noopener">support.google.com — YouTube Shorts/Create</a></li>
+      <li><a href="https://ads.tiktok.com/resources/help/article/about-symphony-creative-studio?lang=en-GB" target="_blank" rel="noopener">ads.tiktok.com — Symphony Creative Studio</a></li>
+      <li><a href="https://ads.tiktok.com/resources/help/article/about-dreamina-seedance-model-access-and-usage-limits-in-tiktok-symphony" target="_blank" rel="noopener">ads.tiktok.com — Dreamina Seedance di Symphony</a></li>
+      <li><a href="https://www.colossyan.com/pricing/" target="_blank" rel="noopener">colossyan.com/pricing</a></li>
+      <li><a href="https://www.synthesia.io/pricing" target="_blank" rel="noopener">synthesia.io/pricing</a></li>
+      <li><a href="https://www.heygen.com/pricing" target="_blank" rel="noopener">heygen.com/pricing</a></li>
+      <li><a href="https://creatify.ai/pricing" target="_blank" rel="noopener">creatify.ai/pricing</a></li>
+      <li><a href="https://help.creatify.ai/en/articles/9945986-free-plan" target="_blank" rel="noopener">help.creatify.ai — free plan</a></li>
+      <li><a href="https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details" target="_blank" rel="noopener">help.runwayml.com — free plan details</a></li>
+      <li><a href="https://ltx.io/studio/pricing" target="_blank" rel="noopener">ltx.io/studio/pricing</a></li>
+      <li><a href="https://wavespeed.ai/luma-ai-alternative" target="_blank" rel="noopener">wavespeed.ai</a></li>
+      <li><a href="https://hailuoai.video/tools/minimax-h3" target="_blank" rel="noopener">hailuoai.video/tools/minimax-h3</a></li>
+      <li><a href="https://fal.ai/learn/tools/how-to-use-seedance-for-free" target="_blank" rel="noopener">fal.ai — Seedance/H3 Max</a></li>
+      <li><a href="https://pictory.ai/pricing/" target="_blank" rel="noopener">pictory.ai/pricing</a></li>
+      <li><a href="https://www.d-id.com/pricing/api/?ref=pricetrack.dev" target="_blank" rel="noopener">d-id.com/pricing</a></li>
+      <li><a href="https://higgsfield.ai/creator-hub/help-center/plans/what-does-the-free-plan-include" target="_blank" rel="noopener">higgsfield.ai — free plan</a></li>
+      <li><a href="https://docs.imagine.art/account/subscription-plans" target="_blank" rel="noopener">docs.imagine.art — subscription plans</a></li>
+    </ul>
+    <p style="margin-top:14px">Wan, Kling, dan Pollo AI: angka dari kutipan/uji pihak ketiga atas halaman resmi, belum bukti resmi final. Hugging Face ZeroGPU: dari dokumentasi ZeroGPU resmi.</p>
+  </footer>
+</main>
+
+<script>
+var DATA = [
+ {rank:1,name:"Colossyan",kind:"Avatar NEO / NEO2",cat:"B",cats:["B"],avatar:true,nocard:true,counted:true,
+  seconds:"±1.230 dtk/bln",free:"20 menit/bln avatar NEO + 0,5 menit NEO2, 1080p, menit tidak rollover.",
+  wm:"Ya — removal berbayar",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Starter gratis tanpa kartu; watermark removal mulai Professional. <b>Komersial dan 9:16 tidak terverifikasi.</b> Talking-head, bukan B-roll sinematik.",
+  src:"https://www.colossyan.com/pricing/",srcLabel:"colossyan.com/pricing"},
+ {rank:2,name:"Synthesia",kind:"Studio / Syren avatar",cat:"B+E",cats:["B","DE"],avatar:true,nocard:true,counted:true,
+  seconds:"600 dtk/bln (+ kredit)",free:"Basic $0: 10 menit Studio/bln + 500 kredit/bln. Video tipikal ±100 kredit/menit menurut help resmi.",
+  wm:"Ya, logo",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Berbagi via link — <b>download dan hapus logo mulai Starter berbayar</b>. Promo Syren: 1 video / 1.000 kredit khusus Syren berlaku 1 bulan; klip Syren Basic maks 3 menit.",
+  src:"https://www.synthesia.io/pricing",srcLabel:"synthesia.io/pricing"},
+ {rank:3,name:"HeyGen",kind:"Avatar 6 + Video Agent",cat:"B",cats:["B"],avatar:true,nocard:true,counted:true,
+  seconds:"Maks 180 dtk/bln",free:"3 video/bln, maks 1 menit per video, tanpa kartu.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Resolusi Free tidak dinyatakan jelas di pricing (720p menurut help yang dikutip pihak ketiga).",
+  src:"https://www.heygen.com/pricing",srcLabel:"heygen.com/pricing"},
+ {rank:4,name:"A2E",kind:"Avatar lipsync / image-to-video",cat:"A+C",cats:["A","C"],avatar:true,nocard:true,counted:true,
+  seconds:"30 dtk/hari avatar · 5 dtk/hari i2v",free:"30 kredit/hari via check-in + 100 kredit saat daftar. Lipsync/face-swap 1 kredit/detik; image-to-video V1 6 kredit/detik.",
+  wm:"Ya, 720p",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Check-in <b>harus klaim manual</b>, prioritas rendah. Durasi maks dan audio native per mode tidak dinyatakan di pricing.",
+  src:"https://a2e.ai/pricing/",srcLabel:"a2e.ai/pricing"},
+ {rank:5,name:"Creatify",kind:"Video ad / avatar",cat:"B",cats:["B"],avatar:true,nocard:true,counted:true,
+  seconds:"±60 dtk/bln",free:"10 kredit/bln yang replenish; 5 kredit per 30 detik video, jadi ±2 video ad. 300 aktor AI, tanpa kartu.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"<b>Formatnya paling relevan untuk affiliate</b>, tetapi volumenya kecil.",
+  src:"https://creatify.ai/pricing",srcLabel:"creatify.ai/pricing"},
+ {rank:6,name:"Magic Hour",kind:"LTX-2.5, bisa tanpa signup",cat:"A+C",cats:["A","C"],avatar:false,nocard:true,counted:true,
+  seconds:"9 dtk/hari",free:"3 generasi video/hari tanpa akun, klip 3 detik, 480p, ada audio. Akun gratis: 300 kredit daftar + klaim 100 kredit/hari maks 7 kali seumur akun; kredit tidak kedaluwarsa.",
+  wm:"Ya, 480p",wmClass:"bad",comm:"Tidak — personal",commClass:"bad",card:"Tidak perlu",cardClass:"good",
+  note:"Guest dibagi per network yang sama. Biaya kredit per detik tidak dipublikasikan, jadi <b>total detik dari kredit tidak terverifikasi</b>.",
+  src:"https://magichour.ai/faq",srcLabel:"magichour.ai/faq"},
+ {rank:7,name:"PixVerse",kind:"V6 / V7 / C1",cat:"A+C",cats:["A","C"],avatar:false,nocard:false,counted:false,
+  seconds:"Detik web tidak terverifikasi",free:"60 kredit daftar + 30 kredit/hari, hangus akhir hari UTC. Basic maks 540p, 9:16 didukung modelnya.",
+  wm:"Ya, maks 540p",wmClass:"bad",comm:"Non-komersial (pihak ketiga)",commClass:"bad",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Biaya kredit web per detik tidak dipublikasikan resmi. Rate API terpisah (V6 540p 7 kredit/detik tanpa audio, 9 dengan audio) hanya <b>indikasi ±4 dtk/hari, bukan bukti web</b>.",
+  src:"https://pixverse.ai/en",srcLabel:"pixverse.ai/en",how:"verified live 18 Des 2026"},
+ {rank:8,name:"Leonardo",kind:"Model Auto",cat:"A",cats:["A"],avatar:false,nocard:false,counted:false,
+  seconds:"Detik tidak terverifikasi",free:"150 fast token/hari, model Auto saja, kreasi publik, kualitas basic.",
+  wm:"Tidak dinyatakan",wmClass:"mid",comm:"Ya — royalty-free",commClass:"good",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Keunggulan langka: <b>lisensi komersial royalty-free</b> untuk hasil Free (Leonardo pemiliknya). Biaya token per video tidak dipublikasikan — jangan asumsikan cukup untuk model video premium.",
+  src:"https://leonardo.ai/pricing",srcLabel:"leonardo.ai/pricing"},
+ {rank:9,name:"Hugging Face ZeroGPU",kind:"Spaces / open weights",cat:"A",cats:["A"],avatar:false,nocard:true,counted:false,
+  seconds:"Tergantung Space/model",free:"Akun gratis 5 GPU-menit/hari; tanpa login 2 menit. Reset 24 jam setelah pemakaian pertama.",
+  wm:"Tergantung model",wmClass:"mid",comm:"Tergantung lisensi model",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Tidak ada watermark bawaan. Detik hasil sangat tergantung Space (mis. Wan 2.2), antrean, dan batas run — <b>tidak bisa dikonversi pasti</b>. Jalur teknis, bukan produk affiliate siap pakai.",
+  src:"",srcLabel:"dokumentasi ZeroGPU resmi"},
+ {rank:10,name:"Viggle",kind:"Gerak / karakter",cat:"A",cats:["A"],avatar:false,nocard:false,counted:false,
+  seconds:"Detik tidak terverifikasi",free:"Kredit gratis refresh harian, jumlahnya tidak dinyatakan di pricing resmi (plan berbayar 5/hari). Storage 7 hari, upload maks 1 menit.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak",commClass:"bad",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Jumlah kredit Free tidak dipublikasikan, jadi detik/hari tidak bisa dihitung resmi.",
+  src:"https://viggle.ai/pricing",srcLabel:"viggle.ai/pricing"},
+ {rank:11,name:"Adobe Firefly",kind:"Image / video / audio",cat:"A",cats:["A"],avatar:false,nocard:false,counted:false,
+  seconds:"Detik tidak terverifikasi",free:"Generasi harian terbatas untuk image, video, dan audio; jumlahnya tidak dipublikasikan.",
+  wm:"Tidak dinyatakan",wmClass:"mid",comm:"Tidak terverifikasi untuk Free",commClass:"mid",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Jumlah, watermark, dan hak komersial Free tidak dinyatakan di halaman plan.",
+  src:"https://www.adobe.com/products/firefly.html",srcLabel:"adobe.com/products/firefly"},
+ {rank:12,name:"Wan (Alibaba)",kind:"Generator video",cat:"A",cats:["A"],avatar:false,nocard:false,counted:false,
+  seconds:"Tidak terverifikasi resmi",free:"Free dengan kredit check-in harian, di bawah 1080p, klip ≤10 detik. Jumlah kredit dan biaya klip tidak dipublikasikan resmi.",
+  wm:"Ya, <1080p",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak (uji pihak ketiga)",cardClass:"mid",
+  note:"Uji pihak ketiga Nov 2026: 6 kredit/hari = 1 klip 3 detik 480p tanpa audio (±3 dtk/hari). <b>Perlakukan angka itu sebagai belum resmi.</b>",
+  src:"",srcLabel:"wan.video via kutipan pihak ketiga"},
+ {rank:13,name:"YouTube Shorts / Create",kind:"Gemini Omni Flash dalam aplikasi",cat:"A?",cats:["A"],avatar:false,nocard:true,counted:false,
+  seconds:"Kuota harian tidak dipublikasikan",free:"Gratis dalam aplikasi, klip s.d. 10 detik, s.d. 3 gambar referensi, audio bisa diminta via prompt.",
+  wm:"Label AI; watermark tidak dinyatakan",wmClass:"mid",comm:"Mengikuti ketentuan YouTube",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Shorts di “most countries” dengan bahasa perangkat Inggris; YouTube Create awalnya India/AS/Kanada/NZ/Australia — <b>Indonesia tidak terkonfirmasi resmi</b>.",
+  src:"https://support.google.com/youtube/thread/400398403?hl=en&msgid=411465823",srcLabel:"support.google.com"},
+ {rank:14,name:"TikTok Symphony",kind:"Creative Studio",cat:"B",cats:["B"],avatar:false,nocard:false,counted:false,
+  seconds:"Jumlah kredit tidak dipublikasikan",free:"Tool gratis untuk pengguna TikTok for Business; kredit Symphony berdasarkan ad spend akun terhubung dan refresh mingguan.",
+  wm:"Label AI",wmClass:"mid",comm:"Untuk iklan/organik TikTok",commClass:"good",card:"Akun TikTok for Business",cardClass:"mid",
+  note:"Akses Dreamina Seedance via kredit mensyaratkan <b>spend ≥US$5.000 dalam 30 hari</b>; alternatifnya token BytePlus berbayar. Tanpa ad spend besar, jangan hitung Seedance-nya.",
+  src:"https://ads.tiktok.com/resources/help/article/about-symphony-creative-studio?lang=en-GB",srcLabel:"ads.tiktok.com"},
+ {rank:15,name:"Kling AI",kind:"Generator video",cat:"B",cats:["B"],avatar:false,nocard:false,counted:false,
+  seconds:"Detik tidak terverifikasi",free:"Kredit gratis bulanan untuk non-subscriber, diklaim saat login, valid 31 hari, jumlah tidak dipublikasikan. Kredit harian hanya untuk subscriber.",
+  wm:"Ya, 720p",wmClass:"bad",comm:"Tidak",commClass:"bad",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"<b>Bukan lagi 66 kredit/hari.</b> Akun uji pihak ketiga Nov 2026 menunjukkan 66 kredit/bulan — belum resmi. FAQ membership resmi via kutipan pihak ketiga yang konsisten.",
+  src:"",srcLabel:"FAQ membership resmi via kutipan pihak ketiga"},
+ {rank:16,name:"Runway",kind:"Gen-4 Turbo / Gen-4",cat:"C",cats:["C"],avatar:false,nocard:false,counted:true,
+  seconds:"±25 dtk Turbo · ±10 dtk Gen-4, sekali saja",free:"125 kredit sekali, tidak kedaluwarsa dan tidak renew. Turbo 5 kredit/detik; Gen-4/4.5 12 kredit/detik.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Akses model Free terbatas dan berubah-ubah; <b>ketersediaan Turbo khusus di Free tidak terkonfirmasi</b>.",
+  src:"https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details",srcLabel:"help.runwayml.com"},
+ {rank:17,name:"LTX Studio",kind:"LTX-2.5 / 2.3",cat:"C",cats:["C"],avatar:false,nocard:true,counted:false,
+  seconds:"Detik tidak terverifikasi",free:"800 kredit sekali. Biaya per detik tidak dipublikasikan.",
+  wm:"Ya — tanpa watermark mulai Lite",wmClass:"bad",comm:"Tidak — personal saja",commClass:"bad",card:"Tidak perlu (“no billing”)",cardClass:"good",
+  note:"Lisensi Free personal saja, <b>tidak untuk bisnis/marketing</b>.",
+  src:"https://ltx.io/studio/pricing",srcLabel:"ltx.io/studio/pricing"},
+ {rank:18,name:"WaveSpeedAI",kind:"Multi-model / API",cat:"C",cats:["C"],avatar:false,nocard:true,counted:true,
+  seconds:"Indikasi ±20 dtk, sekali saja",free:"Akun baru eligible dapat US$1 free credits tanpa kartu, pay-per-generation multi-model. Video mulai ±US$0,05/run.",
+  wm:"Tanpa watermark sendiri",wmClass:"good",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Indikasi detik dari model termurah. Sebagian model premium mungkin tidak bisa memakai trial credit.",
+  src:"https://wavespeed.ai/luma-ai-alternative",srcLabel:"wavespeed.ai"},
+ {rank:19,name:"fal.ai Agent",kind:"H3 Max",cat:"D/E",cats:["DE"],avatar:false,nocard:false,counted:false,
+  seconds:"Durasi tidak dipublikasikan",free:"Setiap signup mendapat 3 video H3 Max/hari selama 7 hari pertama, dengan atau tanpa subscription.",
+  wm:"Tidak dinyatakan",wmClass:"mid",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Halaman resmi update 15 Des 2026. Promo Seedance harian di fal <b>bukan gratis</b>: hanya subscriber ≥US$50/bln.",
+  src:"https://fal.ai/learn/tools/how-to-use-seedance-for-free",srcLabel:"fal.ai"},
+ {rank:20,name:"Hailuo / MiniMax",kind:"H3",cat:"C/E",cats:["C","DE"],avatar:false,nocard:false,counted:false,
+  seconds:"Detik tidak terverifikasi",free:"Promo unduh MiniMax Design: 3 trial H3 + 3.000 kredit untuk pengguna baru (banner resmi, tanpa tanggal berakhir tertulis).",
+  wm:"Ya (pihak ketiga)",wmClass:"bad",comm:"Berbayar saja (pihak ketiga)",commClass:"bad",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Welcome pack ±150 kredit kedaluwarsa 3 hari hanya dari pihak ketiga. Contoh biaya resmi: Hailuo 2.3, 6 detik 768p = 25 kredit.",
+  src:"https://hailuoai.video/tools/minimax-h3",srcLabel:"hailuoai.video"},
+ {rank:21,name:"Pollo AI",kind:"Multi-model",cat:"C",cats:["C"],avatar:false,nocard:false,counted:false,
+  seconds:"±4 video (klaim pihak ketiga)",free:"20 kredit starter menurut pihak ketiga yang mengutip pricing resmi.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak terverifikasi",cardClass:"mid",
+  note:"Ada <b>konflik apakah kreditnya sekali atau bulanan</b>. Belum bukti resmi final.",
+  src:"",srcLabel:"pollo.ai pricing via pihak ketiga"},
+ {rank:22,name:"Pictory",kind:"Editor + model video",cat:"D",cats:["DE"],avatar:false,nocard:true,counted:true,
+  seconds:"±30 dtk generatif · ±10 mnt template",free:"Trial 14 hari tanpa kartu, 300 kredit, 3 proyek, video maks 5 menit. Veo 3.1 Fast 10 kredit/detik tanpa audio.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak terverifikasi",commClass:"mid",card:"Tidak perlu",cardClass:"good",
+  note:"Angka “±10 menit” adalah video template/stock, bukan generatif.",
+  src:"https://pictory.ai/pricing/",srcLabel:"pictory.ai/pricing"},
+ {rank:23,name:"D-ID",kind:"Avatar",cat:"D",cats:["DE"],avatar:true,nocard:false,counted:true,
+  seconds:"180 dtk, sekali",free:"Trial 14 hari s.d. 3 menit video.",
+  wm:"Ya",wmClass:"bad",comm:"Tidak",commClass:"bad",card:"Trial mobile: ya",cardClass:"bad",
+  note:"Help lama menyebut “unlimited use” — konflik dengan pricing; angka pricing yang dipakai.",
+  src:"https://www.d-id.com/pricing/api/?ref=pricetrack.dev",srcLabel:"d-id.com/pricing"},
+ {rank:24,name:"Higgsfield",kind:"Generator video",cat:"D",cats:["DE"],avatar:false,nocard:false,counted:true,
+  seconds:"Unlimited 24 jam bila trial aktif",free:"Free resmi tanpa kredit harian/bulanan. Yang ada trial All Unlimited 1 hari.",
+  wm:"Ya di Free",wmClass:"bad",comm:"Tidak di Free",commClass:"bad",card:"Ya — auto-renew",cardClass:"bad",
+  note:"<b>Hati-hati:</b> trial butuh kartu dan auto-renew ke Plus. Bukan gratisan tanpa kartu.",
+  src:"https://higgsfield.ai/creator-hub/help-center/plans/what-does-the-free-plan-include",srcLabel:"higgsfield.ai"}
+];
+
+var grid = document.getElementById('grid');
+var empty = document.getElementById('empty');
+var count = document.getElementById('count');
+var search = document.getElementById('q');
+var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+var active = 'all';
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function cardHTML(d){
+  var src = d.src
+    ? '<a href="'+d.src+'" target="_blank" rel="noopener">Sumber: '+esc(d.srcLabel)+' ↗</a>'
+    : '<span>Sumber: '+esc(d.srcLabel)+'</span>';
+  var how = d.how ? '<span class="how">'+esc(d.how)+'</span>' : '';
+  return '<article class="card">'
+    + '<div class="card-top"><span class="rank">'+d.rank+'</span>'
+    + '<div><h3>'+esc(d.name)+'</h3><p class="kind">'+esc(d.kind)+'</p></div>'
+    + '<span class="cat" title="Kategori gratisan">'+esc(d.cat)+'</span></div>'
+    + '<p class="seconds'+(d.counted?'':' unknown')+'">'+esc(d.seconds)+'</p>'
+    + '<p class="free">'+esc(d.free)+'</p>'
+    + '<dl class="facts">'
+    + '<div><dt>Watermark</dt><dd class="dd-'+d.wmClass+'">'+esc(d.wm)+'</dd></div>'
+    + '<div><dt>Komersial</dt><dd class="dd-'+d.commClass+'">'+esc(d.comm)+'</dd></div>'
+    + '<div><dt>Kartu</dt><dd class="dd-'+d.cardClass+'">'+esc(d.card)+'</dd></div>'
+    + '</dl>'
+    + '<p class="note">'+d.note+'</p>'
+    + '<p class="src">'+src+how+'</p>'
+    + '</article>';
+}
+
+function matches(d){
+  if(active==='A' && d.cats.indexOf('A')<0) return false;
+  if(active==='B' && d.cats.indexOf('B')<0) return false;
+  if(active==='C' && d.cats.indexOf('C')<0) return false;
+  if(active==='DE' && d.cats.indexOf('DE')<0) return false;
+  if(active==='avatar' && !d.avatar) return false;
+  if(active==='nocard' && !d.nocard) return false;
+  if(active==='counted' && !d.counted) return false;
+  var q = search.value.trim().toLowerCase();
+  if(q){
+    var hay = (d.name+' '+d.kind+' '+d.free+' '+d.seconds+' '+d.wm+' '+d.comm+' '+d.note.replace(/<[^>]+>/g,'')).toLowerCase();
+    if(hay.indexOf(q)<0) return false;
+  }
+  return true;
+}
+
+function render(){
+  var list = DATA.filter(matches);
+  grid.innerHTML = list.map(cardHTML).join('');
+  empty.className = 'empty' + (list.length ? '' : ' show');
+  count.textContent = 'Menampilkan ' + list.length + ' dari ' + DATA.length + ' platform.';
+}
+
+chips.forEach(function(chip){
+  chip.addEventListener('click', function(){
+    active = chip.getAttribute('data-filter');
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c===chip ? 'true' : 'false'); });
+    render();
+  });
+});
+search.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
