@@ -217,7 +217,7 @@ function render(){
  grid.style.display=zipMode?'none':'';
  var hero=document.getElementById('hero');
  if(!zipMode&&TABINFO[tab]){hero.className='hero show';hero.innerHTML='<h2>'+TABINFO[tab].t+'</h2><p>'+TABINFO[tab].d+'</p><p class="hero-tips">'+TABINFO[tab].tips+'</p>';}else{hero.className='hero';hero.innerHTML='';}
- if(zipMode){count.textContent=(tab==='apk'?'2 APK Android SAJAGAT':'5 paket ZIP SAJAGAT gratis — pilih, salin perintahnya, tempel ke Muse.';empty.className='empty';return;}
+ if(zipMode){count.textContent=(tab==='apk'?'2 APK Android SAJAGAT — download, pasang, beres.':'5 paket ZIP SAJAGAT gratis — pilih, salin perintahnya, tempel ke Muse.');empty.className='empty';return;}
  var query=q.value.trim().toLowerCase();
  if(tab==='gambar'){
    var glist=IMG.filter(function(d){return !query||(d.name+' '+d.kind+' '+d.free).toLowerCase().indexOf(query)>=0;});
