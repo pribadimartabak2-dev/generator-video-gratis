@@ -143,6 +143,7 @@ footer{margin-top:40px;border-top:2px solid var(--soft);padding-top:16px;color:v
 </div>
 <p class="zip-note">Cara manual juga bisa: tap “Download ZIP”, lalu upload file ZIP-nya ke Muse dan bilang “pasang kit ini dan ikuti README di dalamnya”. Paket Animator, Pixel8, dan Stickman tidak memakai kuota generate video — penyelamat pas kena limit.</p>
 </section>
+<div id="sentinel" style="height:1px"></div><p class="count" id="more" style="text-align:center"></p>
 <div class="empty" id="empty">Tidak ada platform yang cocok. Coba longgarkan filter atau kata kuncinya.</div>
 
 <footer>
@@ -565,7 +566,7 @@ DATA.push(
 
 var grid=document.getElementById('grid'),count=document.getElementById('count'),empty=document.getElementById('empty');
 var q=document.getElementById('q'),sort=document.getElementById('sort'),cat=document.getElementById('cat');
-var tab='all';
+var tab='all';var PAGE=30,visible=PAGE,lastList=[];
 function typeOf(d){return d.type||(d.avatar?'avatar':(d.name==='Pictory'?'editor':'gen'))}
 function secOf(d){if(d.secDay!=null)return d.secDay;var m=(d.seconds||'').replace(/\./g,'').match(/(\d+)\s*dtk\/hari/);return m?parseInt(m[1]):0}
 function matchTab(d){
@@ -618,15 +619,18 @@ function render(){
  else if(sort.value==='nowm')list.sort(function(a,b){return (b.wmClass==='good')-(a.wmClass==='good')||a.rank-b.rank});
  else if(sort.value==='comm')list.sort(function(a,b){return (b.commClass==='good')-(a.commClass==='good')||a.rank-b.rank});
  else list.sort(function(a,b){return a.rank-b.rank});
- grid.innerHTML=list.map(cardHTML).join('');
- count.textContent='Menampilkan '+list.length+' dari '+DATA.length+' platform.';
+ lastList=list;
+ grid.innerHTML=list.slice(0,visible).map(cardHTML).join('');
+ count.textContent='Menampilkan '+Math.min(visible,list.length)+' dari '+list.length+' platform cocok ('+DATA.length+' total).';
+ document.getElementById('more').textContent=list.length>visible?'Scroll ke bawah buat muat lagi… ('+(list.length-visible)+' lagi)':(list.length>PAGE?'Sudah tampil semua '+list.length+' platform.':'');
  empty.className='empty'+(list.length?'':' show');
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
- t.setAttribute('aria-selected','true');tab=t.getAttribute('data-tab');render();
+ t.setAttribute('aria-selected','true');tab=t.getAttribute('data-tab');visible=PAGE;render();
 })});
-[q,sort,cat].forEach(function(el){el.addEventListener('input',render);el.addEventListener('change',render)});
+[q,sort,cat].forEach(function(el){el.addEventListener('input',function(){visible=PAGE;render()});el.addEventListener('change',function(){visible=PAGE;render()})});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&visible<lastList.length){visible+=PAGE;render();}})},{rootMargin:'600px'}).observe(document.getElementById('sentinel'));}else{document.getElementById('more').innerHTML='<button class="tab" onclick="visible+=PAGE;render()">Muat lagi</button>';}
 DATA.push(
  {"rank": 8, "name": "CapCut", "kind": "Editor HP/web + AI script-to-video/avatar", "cat": "A", "cats": ["A"], "type": "editor", "avatar": false, "nocard": true, "counted": false, "seconds": "Editor gratis; AI kredit/trial", "free": "Editor Free $0 (template + editing dasar) di HP (Play Store com.lemon.lvoverseas), web capcut.com, desktop. Generate AI (script-to-video, avatar, text/image-to-video) cenderung kredit AI Pro/Ultra atau trial 7 hari; kuota generate gratis tetap tidak dipublikasikan.", "wm": "Ekspor editor umumnya tidak; hasil AI tidak dipublikasikan", "wmClass": "mid", "comm": "Tidak dipublikasikan", "commClass": "mid", "card": "Tidak untuk Free", "cardClass": "good", "note": "Bukan Dreamina (sudah ada, itu jalur kredit hariannya). Wajib ada karena sudah terpasang di HP kebanyakan kreator Indonesia; posisikan sebagai editor AI gratis + trial, bukan generator gratis harian.", "src": "https://www.capcut.com/tools/ai-video-generator", "srcLabel": "capcut.com/tools/ai-video-generator", "site": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas"},
  {"rank": 17, "name": "Adobe Premiere mobile", "kind": "Editor HP iOS/Android", "cat": "A", "cats": ["A"], "type": "editor", "avatar": false, "nocard": true, "counted": false, "seconds": "Gratis, ekspor 4K unlimited", "free": "Standalone gratis: core editing penuh, export unlimited 4K, auto-caption unlimited, tanpa watermark. Generative AI Firefly pakai kredit berbayar & saat ini iOS saja; Android tetap editor+caption gratis.", "wm": "Tidak ada", "wmClass": "good", "comm": "Firefly commercially safe", "commClass": "good", "card": "Tidak perlu", "cardClass": "good", "note": "Editor HP gratis terkuat di audit ini — auto-caption unlimited tanpa watermark itu langka.", "src": "https://www.adobe.com/products/premiere/app.html", "srcLabel": "adobe.com/products/premiere/app.html", "site": "https://www.adobe.com/products/premiere/app.html"},
