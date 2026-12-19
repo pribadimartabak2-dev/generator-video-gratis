@@ -46,6 +46,8 @@ footer{margin-top:40px;border-top:2px solid var(--soft);padding-top:16px;color:v
 .zip-type{display:inline-block;background:var(--lime);color:#152219;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;margin-top:8px}
 .zip-facts{margin:8px 0;padding-left:1.1em;font-size:.9rem}.zip-facts li{margin:2px 0}
 .zip-note{color:var(--muted);font-size:.87rem;margin-top:12px}
+.hero{display:none;margin-top:14px;background:var(--lime);color:#152219;border:2px solid var(--line);border-radius:16px;padding:16px}
+.hero.show{display:block}.hero h2{margin:0 0 6px;font-size:1.3rem}.hero p{margin:0}.hero .hero-tips{margin-top:8px;font-size:.92rem}
 </style></head><body><main class="wrap">
 <p class="dateline"><span class="tag">SAJAGAT-RAYA</span><span class="tag">Diperbarui 19 Desember 2026 · audit dasar bumi jilid 2 · tab ZIP SAJAGAT · ranking diperbarui</span><span>Sumber resmi tiap platform · buat TikTok 9:16 + affiliate dari Indonesia</span></p>
 <h1>Generator video AI gratisan: <span class="hl">287 platform disisir</span></h1>
@@ -84,6 +86,7 @@ footer{margin-top:40px;border-top:2px solid var(--soft);padding-top:16px;color:v
  <p class="count" id="count"></p>
 </div>
 
+<section class="hero" id="hero" aria-label="Penjelasan kategori"></section>
 <div class="grid" id="grid"></div>
 <section class="zip-panel" id="zipPanel" aria-label="ZIP SAJAGAT">
 <div class="zip-intro"><h2>⭐ Paket ZIP SAJAGAT — gratis</h2><p>Kit siap pakai buat Muse kamu. Nggak perlu paham teknis: kasih link-nya ke Muse, biar Muse yang download &amp; pasang sendiri. <b>Animator, Pixel8, dan Stickman tidak mengurangi limit video</b> — bisa dipakai pas limit generator Muse habis atau Muse tidak bisa generate video karena pembatasan wilayah. <b>Video Creator dan Affiliate memakai generator video Muse</b>, jadi butuh kuota pembuatan video.</p></div>
@@ -586,10 +589,22 @@ function cardHTML(d){
  +'<p class="src">Sumber resmi: <a href="'+d.src+'" target="_blank" rel="noopener">'+d.srcLabel+'</a></p>'
  +'</details></article>';
 }
+var TABINFO={
+all:{t:'🌐 Semua platform',d:'Seluruh 287 platform yang sudah disisir: generator video AI, avatar, editor, sampai model lokal. Urutannya ranking audit — yang paling berguna buat kreator HP Indonesia di atas.',tips:'💡 Bingung mulai dari mana? Coba 3 teratas dulu: Google Flow, Dreamina, Dream Render. Kena limit Muse? Buka tab ⭐ ZIP SAJAGAT.'},
+gen:{t:'🎥 Generator sejati',d:'Platform yang benar-benar men-generate video dari prompt teks/gambar, langsung online dari HP/browser — tanpa pasang apa pun, tanpa GPU. Ini tab utama buat bikin klip AI.',tips:'💡 Perhatikan jatah detik/hari dan watermark di tiap kartu. Jatah harian berulang (kategori A) lebih enak daripada kredit sekali daftar.'},
+avatar:{t:'🗣️ Avatar / Lipsync',d:'Karakter/avatar yang bicara mengikuti teks atau suara: talking head, UGC, face-swap, lip-sync. Cocok buat affiliate tanpa tampil muka dan konten faceless.',tips:'💡 Cek bahasa Indonesia dan hak komersialnya — banyak avatar gratis yang watermark-nya nempel dan komersialnya dilarang di paket free.'},
+editor:{t:'✂️ Editor + AI',d:'Aplikasi edit video dengan fitur AI: auto-caption, template, clipper, upscale, hapus background. Bukan generator utama, tapi wajib buat finishing sebelum upload TikTok.',tips:'💡 SAJAGAT BeatCut dan CapCut di tab ini. Editor gratis tanpa watermark itu langka — yang ada di sini sudah disaring.'},
+local:{t:'🖥️ Lokal / pasang sendiri (perlu GPU)',d:'Model open-source yang harus dipasang di komputer sendiri dengan GPU. Gratis tanpa batas kuota, tapi TIDAK bisa langsung pakai dari HP — jangan kaget kalau link-nya halaman GitHub/Hugging Face.',tips:'💡 Nggak punya GPU? Lewati tab ini, pakai Generator sejati. Punya PC gaming/Colab? Ini gudang gratis tanpa watermark.'},
+nowm:{t:'✨ Tanpa watermark',d:'Platform yang hasil gratisnya bersih tanpa watermark menurut sumber resmi — aman buat posting dan affiliate tanpa logo platform nempel di video.',tips:'💡 Tetap labeli konten AI di TikTok ya, watermark bersih bukan berarti bebas aturan label.'},
+comm:{t:'💰 Boleh komersial',d:'Hasil gratisnya boleh dipakai buat jualan/affiliate/iklan menurut ketentuan resmi platform. Penting biar video affiliate kamu nggak kena masalah hak pakai.',tips:'💡 Klaim produk tetap harus jujur dan bisa dibuktikan, izin komersial bukan izin overclaim.'},
+nocard:{t:'🆓 Tanpa kartu',d:'Bisa daftar dan pakai gratis tanpa kartu kredit/debit. Aman dari trial yang diam-diam narik saldo kalau lupa cancel.',tips:'💡 Kalau platform minta kartu buat “trial gratis”, anggap itu berbayar — yang di tab ini nggak begitu.'}
+};
 function render(){
  var zipMode=(tab==='zip');
  document.getElementById('zipPanel').className='zip-panel'+(zipMode?' show':'');
  grid.style.display=zipMode?'none':'';
+ var hero=document.getElementById('hero');
+ if(!zipMode&&TABINFO[tab]){hero.className='hero show';hero.innerHTML='<h2>'+TABINFO[tab].t+'</h2><p>'+TABINFO[tab].d+'</p><p class="hero-tips">'+TABINFO[tab].tips+'</p>';}else{hero.className='hero';hero.innerHTML='';}
  if(zipMode){count.textContent='6 paket SAJAGAT gratis — pilih, salin perintahnya, tempel ke Muse.';empty.className='empty';return;}
  var query=q.value.trim().toLowerCase();
  var list=DATA.filter(function(d){
