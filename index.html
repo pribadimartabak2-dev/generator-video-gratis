@@ -32,10 +32,22 @@ details{margin-top:10px;border-top:1.5px solid var(--soft);padding-top:8px}summa
 footer{margin-top:40px;border-top:2px solid var(--soft);padding-top:16px;color:var(--muted);font-size:.86rem}
 .src-list{columns:1;padding-left:1.15em}@media(min-width:760px){.src-list{columns:2}}
 .open{margin:10px 0 2px}.open a{display:inline-block;padding:8px 14px;border:1px solid var(--line,#ccc);border-radius:999px;font-weight:700;text-decoration:none}
+.zip-panel{display:none;margin-top:14px}.zip-panel.show{display:block}
+.zip-intro{background:var(--lime);color:#152219;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.zip-intro h2{margin:0 0 6px;font-size:1.3rem}.zip-intro p{margin:0}
+.zip-steps{display:grid;gap:8px;margin:12px 0}@media(min-width:760px){.zip-steps{grid-template-columns:1fr 1fr 1fr}}
+.zip-step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}.zip-step b{display:block;margin-bottom:2px}
+.zip-grid{display:grid;gap:12px}@media(min-width:760px){.zip-grid{grid-template-columns:1fr 1fr}}
+.zip-card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.zip-card h3{margin:0;font-size:1.1rem}.zip-for{color:var(--accent);font-weight:800;margin:6px 0 2px}.zip-card p{margin:4px 0;font-size:.93rem}
+.zip-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zip-btns a,.zip-btns button{display:inline-block;min-height:44px;padding:9px 15px;border:2px solid var(--line);border-radius:999px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;text-decoration:none;background:var(--card);color:var(--ink)}
+.zip-btns .dl{background:var(--ink);color:var(--bg)}@media(prefers-color-scheme:dark){.zip-btns .dl{background:var(--lime);color:#152219;border-color:var(--lime)}}
+.zip-note{color:var(--muted);font-size:.87rem;margin-top:12px}
 </style></head><body><main class="wrap">
-<p class="dateline"><span class="tag">SAJAGAT-RAYA</span><span class="tag">Diperbarui 19 Desember 2026 · audit dasar bumi jilid 2</span><span>Sumber resmi tiap platform · buat TikTok 9:16 + affiliate dari Indonesia</span></p>
+<p class="dateline"><span class="tag">SAJAGAT-RAYA</span><span class="tag">Diperbarui 19 Desember 2026 · audit dasar bumi jilid 2 · tab ZIP SAJAGAT</span><span>Sumber resmi tiap platform · buat TikTok 9:16 + affiliate dari Indonesia</span></p>
 <h1>Generator video AI gratisan: <span class="hl">286 platform disisir</span></h1>
-<p class="lede">Jujur saja: tidak ada yang mendekati benchmark Muse ±500 detik/hari. Yang paling masuk akal sekarang <strong>Google Flow (50 kredit/hari ≈ 5 klip 8 detik)</strong>, <strong>Dreamina (225 kredit/hari di Indonesia)</strong>, <strong>Dream Render Meta</strong> buat video produk affiliate, plus <strong>YouTube Create</strong> (Gemini Omni resmi termasuk Indonesia, rollout bertahap) dan <strong>CapCut</strong> sebagai editor gratis utama. Sisanya jatah kecil, ber-watermark, atau editor+AI. Tab <strong>Generator sejati</strong> hanya yang langsung pakai online; model yang harus dipasang sendiri dipisah di tab <strong>Lokal / pasang sendiri (perlu GPU)</strong>. Pakai filter, tab, dan drop-down di bawah biar sortirnya enak.</p>
+<p class="lede">Jujur saja: tidak ada yang mendekati benchmark Muse ±500 detik/hari. Yang paling masuk akal sekarang <strong>Google Flow (50 kredit/hari ≈ 5 klip 8 detik)</strong>, <strong>Dreamina (225 kredit/hari di Indonesia)</strong>, <strong>Dream Render Meta</strong> buat video produk affiliate, plus <strong>YouTube Create</strong> (Gemini Omni resmi termasuk Indonesia, rollout bertahap) dan <strong>CapCut</strong> sebagai editor gratis utama. Sisanya jatah kecil, ber-watermark, atau editor+AI. Tab <strong>Generator sejati</strong> hanya yang langsung pakai online; model yang harus dipasang sendiri dipisah di tab <strong>Lokal / pasang sendiri (perlu GPU)</strong>. Pakai filter, tab, dan drop-down di bawah biar sortirnya enak. Paket <strong>ZIP SAJAGAT</strong> gratis ada di tab ⭐ ZIP SAJAGAT.</p>
 
 <div class="filters" id="filters">
  <div class="frow">
@@ -58,6 +70,7 @@ footer{margin-top:40px;border-top:2px solid var(--soft);padding-top:16px;color:v
  </div>
  <div class="tabs" role="tablist" aria-label="Tab kategori">
   <button class="tab" role="tab" data-tab="all" aria-selected="true">Semua</button>
+  <button class="tab" role="tab" data-tab="zip" aria-selected="false">⭐ ZIP SAJAGAT</button>
   <button class="tab" role="tab" data-tab="gen" aria-selected="false">Generator sejati</button>
   <button class="tab" role="tab" data-tab="avatar" aria-selected="false">Avatar / Lipsync</button>
   <button class="tab" role="tab" data-tab="editor" aria-selected="false">Editor + AI</button>
@@ -70,6 +83,18 @@ footer{margin-top:40px;border-top:2px solid var(--soft);padding-top:16px;color:v
 </div>
 
 <div class="grid" id="grid"></div>
+<section class="zip-panel" id="zipPanel" aria-label="ZIP SAJAGAT">
+<div class="zip-intro"><h2>⭐ Paket ZIP SAJAGAT — gratis</h2><p>Kit siap pakai buat Muse kamu. Nggak perlu paham teknis: kasih link-nya ke Muse, biar Muse yang download &amp; pasang sendiri.</p></div>
+<div class="zip-steps"><div class="zip-step"><b>1️⃣ Pilih paket</b>Sesuaikan sama video yang mau dibuat.</div><div class="zip-step"><b>2️⃣ Salin perintahnya</b>Tap tombol “Salin perintah buat Muse” di kartu paketnya.</div><div class="zip-step"><b>3️⃣ Tempel ke Muse</b>Tempel di chat Muse kamu, lalu ceritakan videonya mau seperti apa. Beres 🫠</div></div>
+<div class="zip-grid">
+<article class="zip-card"><h3>🛍️ SAJAGAT Affiliate Video Maker</h3><p class="zip-for">Buat video affiliate & dialog/dracin</p><p>Karakter ngomong jualan produk, review UGC, atau drama dialog. Aturan satu segmen satu pembicara, dialog selesai utuh, klaim produk jujur.</p><div class="zip-btns"><a class="dl" href="https://github.com/pribadimartabat2/sajagat-muse-affiliate-video-maker/archive/refs/heads/main.zip">⬇ Download ZIP</a><button type="button" class="copy-btn" data-copy="Download ZIP ini, pasang, dan ikuti petunjuk/README di dalamnya, lalu buatkan video affiliate produk saya: https://github.com/pribadimartabat2/sajagat-muse-affiliate-video-maker/archive/refs/heads/main.zip">📋 Salin perintah buat Muse</button><a href="https://github.com/pribadimartabat2/sajagat-muse-affiliate-video-maker" target="_blank" rel="noopener">Lihat GitHub ↗</a></div></article>
+<article class="zip-card"><h3>🎬 SAJAGAT Video Creator TikTok</h3><p class="zip-for">Buat short video non-dialog</p><p>Cerita lucu, legenda, azab, fakta — portrait 9:16, prompt enam bagian, segmen ±10 detik disambung frame terakhir.</p><div class="zip-btns"><a class="dl" href="https://github.com/pribadimartabat2/sajagat-muse-video-creator-tiktok/archive/refs/heads/main.zip">⬇ Download ZIP</a><button type="button" class="copy-btn" data-copy="Download ZIP ini, pasang, dan ikuti petunjuk/README di dalamnya, lalu buatkan short video TikTok portrait 9:16: https://github.com/pribadimartabat2/sajagat-muse-video-creator-tiktok/archive/refs/heads/main.zip">📋 Salin perintah buat Muse</button><a href="https://github.com/pribadimartabat2/sajagat-muse-video-creator-tiktok" target="_blank" rel="noopener">Lihat GitHub ↗</a></div></article>
+<article class="zip-card"><h3>🎨 SAJAGAT MUSE ANIMATOR</h3><p class="zip-for">Buat animasi tanpa kuota generator</p><p>Kena limit generate video? Kit ini bikin animasi langsung di Muse tanpa memakai kuota generator. Cocok edukasi & cerita.</p><div class="zip-btns"><a class="dl" href="https://github.com/pribadimartabat2/sajagat-muse-animator/archive/refs/heads/main.zip">⬇ Download ZIP</a><button type="button" class="copy-btn" data-copy="Download ZIP ini, pasang, dan ikuti petunjuk/README di dalamnya, lalu buatkan video animasi edukasi portrait 9:16: https://github.com/pribadimartabat2/sajagat-muse-animator/archive/refs/heads/main.zip">📋 Salin perintah buat Muse</button><a href="https://github.com/pribadimartabat2/sajagat-muse-animator" target="_blank" rel="noopener">Lihat GitHub ↗</a></div></article>
+<article class="zip-card"><h3>👾 SAJAGAT MUSE PIXEL8</h3><p class="zip-for">Buat animasi pixel art</p><p>Gaya game retro pixel art, juga tanpa kuota generator video. Lucu buat fakta & cerita pendek.</p><div class="zip-btns"><a class="dl" href="https://github.com/pribadimartabat2/sajagat-muse-pixel8/archive/refs/heads/main.zip">⬇ Download ZIP</a><button type="button" class="copy-btn" data-copy="Download ZIP ini, pasang, dan ikuti petunjuk/README di dalamnya, lalu buatkan animasi pixel art portrait 9:16: https://github.com/pribadimartabat2/sajagat-muse-pixel8/archive/refs/heads/main.zip">📋 Salin perintah buat Muse</button><a href="https://github.com/pribadimartabat2/sajagat-muse-pixel8" target="_blank" rel="noopener">Lihat GitHub ↗</a></div></article>
+<article class="zip-card"><h3>🦴 SAJAGAT STICKMAN ANIMATOR</h3><p class="zip-for">Buat stickman fakta unik</p><p>Stickman bergerak luwes + suara native Muse, tanpa kuota generator. Cocok fakta unik & edukasi 20–45 detik.</p><div class="zip-btns"><a class="dl" href="https://github.com/pribadimartabak2-dev/sajagat-muse-stickman-animator/archive/refs/heads/main.zip">⬇ Download ZIP</a><button type="button" class="copy-btn" data-copy="Download ZIP ini, pasang, dan ikuti petunjuk/README di dalamnya, lalu buatkan video stickman fakta unik portrait 9:16: https://github.com/pribadimartabak2-dev/sajagat-muse-stickman-animator/archive/refs/heads/main.zip">📋 Salin perintah buat Muse</button><a href="https://github.com/pribadimartabak2-dev/sajagat-muse-stickman-animator" target="_blank" rel="noopener">Lihat GitHub ↗</a></div></article>
+</div>
+<p class="zip-note">Cara manual juga bisa: tap “Download ZIP”, lalu upload file ZIP-nya ke Muse dan bilang “pasang kit ini dan ikuti README di dalamnya”. Paket Animator, Pixel8, dan Stickman tidak memakai kuota generate video — penyelamat pas kena limit.</p>
+</section>
 <div class="empty" id="empty">Tidak ada platform yang cocok. Coba longgarkan filter atau kata kuncinya.</div>
 
 <footer>
@@ -516,6 +541,10 @@ function cardHTML(d){
  +'</details></article>';
 }
 function render(){
+ var zipMode=(tab==='zip');
+ document.getElementById('zipPanel').className='zip-panel'+(zipMode?' show':'');
+ grid.style.display=zipMode?'none':'';
+ if(zipMode){count.textContent='5 paket ZIP SAJAGAT gratis — pilih, salin perintahnya, tempel ke Muse.';empty.className='empty';return;}
  var query=q.value.trim().toLowerCase();
  var list=DATA.filter(function(d){
    if(!matchTab(d))return false;
@@ -589,6 +618,7 @@ DATA.push(
  {"rank": 285, "name": "TalkingVideoAds", "kind": "Iklan UGC aktor AI (India)", "cat": "DE", "cats": ["DE"], "type": "avatar", "avatar": true, "nocard": true, "counted": false, "seconds": "Gratis 15 hari tanpa kartu", "free": "Gratis 15 hari pertama semua terbuka tanpa kartu; sesudahnya bayar per pemakaian. Aktor fotorealistik belum dinyalakan — yang jalan aktor ilustrasi lip-flap.", "wm": "Tidak dipublikasikan", "wmClass": "mid", "comm": "Tidak dipublikasikan", "commClass": "mid", "card": "Tidak perlu kartu", "cardClass": "good", "note": "Trial 15 hari, bukan gratis permanen. Bahasa Indonesia tidak ada.", "src": "https://talkingvideoads.surgesoftware.co.in/", "srcLabel": "talkingvideoads.surgesoftware.co.in", "site": "https://talkingvideoads.surgesoftware.co.in/"},
  {"rank": 286, "name": "MixCaptions", "kind": "Caption video iOS/Mac", "cat": "C", "cats": ["C"], "type": "editor", "avatar": false, "nocard": true, "counted": false, "seconds": "Video pertama gratis", "free": "Video pertama ditranskripsi gratis s.d. 3 menit; setelah itu paket menit/langganan. iOS saja.", "wm": "Ya di Free", "wmClass": "bad", "comm": "Tidak dipublikasikan", "commClass": "mid", "card": "Tidak perlu", "cardClass": "good", "note": "Gratisnya sekali pakai — lemah, tapi resmi dan jelas.", "src": "https://apps.apple.com/us/app/mixcaptions-video-captions/id952426779", "srcLabel": "App Store MixCaptions", "site": "https://apps.apple.com/us/app/mixcaptions-video-captions/id952426779"}
 );
+document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');function done(){var o=b.textContent;b.textContent='✅ Tersalin! Tempel ke Muse ya';setTimeout(function(){b.textContent=o},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){prompt('Salin perintah ini:',t)}document.body.removeChild(ta)}})});
 document.getElementById('srclist').innerHTML=DATA.map(function(d){return '<li>'+d.name+': <a href="'+d.src+'" target="_blank" rel="noopener">'+d.srcLabel+'</a></li>'}).join('');
 render();
 </script></body></html>
